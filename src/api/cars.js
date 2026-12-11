@@ -26,12 +26,13 @@ export async function getCars() {
   return cars.map(toDisplayCar)
 }
 
+export async function getCar(id) {
+  const car = await request(`/api/cars/${encodeURIComponent(id)}`)
+  return toDisplayCar(car)
+}
+
 export function getOptions() {
   return request('/api/options')
 }
 
-// formData — об'єкт FormData з полями авто і файлами в полі "photos"
-export async function createCar(formData) {
-  const car = await request('/api/cars', { method: 'POST', body: formData })
-  return toDisplayCar(car)
-}
+// Додавання, редагування й видалення — у src/api/admin.js (потрібен ключ адміна)

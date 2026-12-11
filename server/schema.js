@@ -1,5 +1,3 @@
-// Створює таблиці cars і car_images (якщо їх ще немає).
-// Запуск: npm run db:schema
 import { readFile } from 'node:fs/promises'
 import { pool } from './db.js'
 

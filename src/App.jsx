@@ -8,7 +8,8 @@ import ServicesPage from './pages/ServicesPage/ServicesPage.jsx'
 import ContactsPage from './pages/ContactsPage/ContactsPage.jsx'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage/PrivacyPolicy.jsx'
 import TermsOfUsePage from './pages/TermsOfUsePage/TermsOfUsePage.jsx'
-import AddCarPage from './pages/AddCarPage/AddCarPage.jsx'
+import AdminPage from './pages/AdminPage/AdminPage.jsx'
+import CarPage from './pages/CarPage/CarPage.jsx'
 
 function App() {
   return (
@@ -22,7 +23,9 @@ function App() {
         <Route path='Contacts' element={<ContactsPage/>}/>
         <Route path='PrivacyPolicy' element={<PrivacyPolicyPage/>}/>
         <Route path='Terms' element={<TermsOfUsePage/>}/>
-        <Route path='admin/add-car' element={<AddCarPage/>}/>
+        <Route path='cars/:id' element={<CarPage/>}/>
+        {/* Панель керування: лише за посиланням /admin/<ADMIN_KEY з .env> */}
+        <Route path='admin/:key' element={<AdminPage/>}/>
       </Routes>
       <Footer />
     </>

@@ -1,10 +1,15 @@
 import favourite_dark from "../../assets/icons/favorite-dark.svg"
 import keyboard_arrow_right from "../../assets/icons/chevron-right.svg"
 import './CarCard.css'
+import { Link, useNavigate } from 'react-router'
 
 function CarCard({ car }){
+    const navigate = useNavigate()
+    const carUrl = `/cars/${car.id}`
+
     return(
-        <div className='CarCard'>
+        // Клік по будь-якому місцю картки відкриває сторінку авто
+        <div className='CarCard' onClick={() => navigate(carUrl)}>
             <div className='CardHeader'>
                 {car.images.length > 0 ? (
                     <img className='CarImage' src={car.images[0]} alt={`${car.brand} ${car.model}`} />
@@ -12,7 +17,7 @@ function CarCard({ car }){
                     <div className='CarImage CarImagePlaceholder'>Немає фото</div>
                 )}
                 {car.isNew && <span className='CardBadge'>Новинка</span>}
-                <button className='LikeButton' type='button' aria-label='Додати в обране'>
+                <button className='LikeButton' type='button' aria-label='Додати в обране' onClick={(event) => event.stopPropagation()}>
                     <img src={favourite_dark} alt='' />
                 </button>
             </div>
@@ -43,9 +48,9 @@ function CarCard({ car }){
                         <span>Ціна</span>
                         <p>{car.price.toLocaleString('uk-UA')} $</p>
                     </div>
-                    <button className='OpenButton' type='button' aria-label={`Відкрити ${car.brand} ${car.model}`}>
+                    <Link className='OpenButton' to={carUrl} aria-label={`Відкрити ${car.brand} ${car.model}`} onClick={(event) => event.stopPropagation()}>
                         <img src={keyboard_arrow_right} alt='' />
-                    </button>
+                    </Link>
                 </div>
             </div>
         </div>

@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS cars (
 CREATE TABLE IF NOT EXISTS car_images (
   id        SERIAL PRIMARY KEY,
   car_id    INT  NOT NULL REFERENCES cars(id) ON DELETE CASCADE,
-  url       TEXT NOT NULL,             -- наприклад '/uploads/cars/3f2a...webp'
+  url       TEXT NOT NULL,             -- наприклад '/uploads/cars/7/3f2a...webp' (папка = id авто)
   position  INT  NOT NULL DEFAULT 0    -- порядок у галереї, 0 = головне фото
 );
 

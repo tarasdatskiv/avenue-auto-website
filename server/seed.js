@@ -1,4 +1,4 @@
-// Переносить стартові 6 авто в базу і копіює їхні фото в uploads/cars.
+// Переносить стартові 6 авто в базу і копіює їхні фото в uploads/cars/<id авто>/.
 // Запуск: npm run db:seed  (нічого не робить, якщо в таблиці cars уже є записи)
 import { copyFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
@@ -21,8 +21,7 @@ if (count > 0) {
 }
 
 const sourceDir = path.resolve('src/assets/cars')
-const targetDir = path.resolve('uploads/cars')
-await mkdir(targetDir, { recursive: true })
+const carsDir = path.resolve('uploads/cars')
 
 const client = await pool.connect()
 try {
@@ -45,10 +44,13 @@ try {
         car.fuel, car.body, car.transmission, car.drivetrain, car.isNew],
     )
 
-    await copyFile(path.join(sourceDir, car.image), path.join(targetDir, car.image))
+    // Кожне авто отримує свою папку uploads/cars/<id>
+    const carId = rows[0].id
+    await mkdir(path.join(carsDir, String(carId)), { recursive: true })
+    await copyFile(path.join(sourceDir, car.image), path.join(carsDir, String(carId), car.image))
     await client.query(
       'INSERT INTO car_images (car_id, url, position) VALUES ($1, $2, 0)',
-      [rows[0].id, `/uploads/cars/${car.image}`],
+      [carId, `/uploads/cars/${carId}/${car.image}`],
     )
     console.log(`+ ${car.brand} ${car.model} ${car.trim ?? ''}`)
   }

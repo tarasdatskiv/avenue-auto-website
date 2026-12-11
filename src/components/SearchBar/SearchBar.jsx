@@ -1,9 +1,7 @@
 import './SearchBar.css'
 import searchIcon from "../../assets/icons/search.svg"
 import keyboard_arrow_down from "../../assets/icons/chevron-down.svg"
-import { cars } from '../../data/cars'
-
-function SearchBar({ search, brand, onSearchChange, onBrandChange }) {
+function SearchBar({ cars, search, brand, onSearchChange, onBrandChange }) {
     const brands = [...new Set(cars.map((car) => car.brand))]
 
     return (

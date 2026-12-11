@@ -166,3 +166,12 @@
         grid-template-columns: 1fr;
     }
 }
+
+.CarImagePlaceholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--other-color);
+    color: var(--signed-text-color);
+    font-size: 14px;
+}

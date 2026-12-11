@@ -1,16 +1,18 @@
 import './Filters.css'
 import location from '../../assets/icons/location.svg'
-import { fuelTypes, bodyTypes } from '../../data/options'
+import { fuelLabels, bodyTypeLabels } from '../../data/options'
 
 function Filters({ filters, onFiltersChange, onReset, cars }) {
-    const fuelOptions = Object.values(fuelTypes)
-    const bodyTypeOptions = Object.values(bodyTypes)
+    // Показуємо лише ті варіанти, які є серед авто в каталозі
+    const fuelOptions = Object.values(fuelLabels).filter((fuel) => cars.some((car) => car.fuel === fuel))
+    const bodyTypeOptions = Object.values(bodyTypeLabels).filter((bodyType) => cars.some((car) => car.bodyType === bodyType))
     const prices = cars.map((car) => car.price)
     const years = cars.map((car) => car.year)
-    const minimumPrice = Math.min(...prices)
-    const maximumPrice = Math.max(...prices)
-    const minimumYear = Math.min(...years)
-    const maximumYear = Math.max(...years)
+    // Поки авто не завантажились, масиви порожні, і Math.min дав би Infinity
+    const minimumPrice = prices.length ? Math.min(...prices) : 0
+    const maximumPrice = prices.length ? Math.max(...prices) : 0
+    const minimumYear = years.length ? Math.min(...years) : 0
+    const maximumYear = years.length ? Math.max(...years) : 0
 
     const carsMatchingRange = cars.filter((car) => {
         const minPrice = Number(filters.minPrice) || minimumPrice

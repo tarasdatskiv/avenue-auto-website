@@ -1,3 +1,41 @@
+# Авеню Авто
+
+Сайт автосалону: фронтенд на React + Vite, бекенд на Express, база PostgreSQL.
+
+## Як запустити
+
+1. Скопіюй `.env.example` у `.env` і впиши пароль від PostgreSQL.
+2. Один раз створи таблиці й заповни стартові авто:
+   ```
+   npm run db:schema
+   npm run db:seed
+   ```
+3. Запусти два процеси в окремих терміналах:
+   ```
+   npm run server   # бекенд на http://localhost:3001
+   npm run dev      # сайт на http://localhost:5173
+   ```
+
+Додати авто з фото можна на сторінці `/admin/add-car`.
+
+## Як влаштовані фото
+
+- Файли зберігаються в папці `uploads/cars/` під випадковими іменами (в git вона не потрапляє).
+- У таблиці `car_images` лежить лише шлях до файлу, напр. `/uploads/cars/3f2a….webp`.
+- Бекенд віддає ці файли за адресою `/uploads/...`, а Vite в режимі розробки перенаправляє туди запити (див. `vite.config.js`).
+
+## API
+
+| Метод | Адреса | Що робить |
+|---|---|---|
+| GET | `/api/cars` | Список авто з фото |
+| GET | `/api/cars/:id` | Одне авто |
+| GET | `/api/options` | Довідники: марки, моделі, пальне, кузов… |
+| POST | `/api/cars` | Додати авто (`multipart/form-data`, фото в полі `photos`) |
+| DELETE | `/api/cars/:id` | Видалити авто разом із файлами фото |
+
+---
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.

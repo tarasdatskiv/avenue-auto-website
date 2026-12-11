@@ -6,7 +6,11 @@ function CarCard({ car }){
     return(
         <div className='CarCard'>
             <div className='CardHeader'>
-                <img className='CarImage' src={car.images[0]} alt={`${car.brand} ${car.model}`} />
+                {car.images.length > 0 ? (
+                    <img className='CarImage' src={car.images[0]} alt={`${car.brand} ${car.model}`} />
+                ) : (
+                    <div className='CarImage CarImagePlaceholder'>Немає фото</div>
+                )}
                 {car.isNew && <span className='CardBadge'>Новинка</span>}
                 <button className='LikeButton' type='button' aria-label='Додати в обране'>
                     <img src={favourite_dark} alt='' />

@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import './CatalogPage.css'
 import HeroSection from '../../components/HeroSection/HeroSection'
 import SearchBar from '../../components/SearchBar/SearchBar'
 import CarCard from '../../components/CarCard/CarCard'
 import Filters from '../../components/Filters/Filters'
 import Sort from '../../components/Filters/Sort'
-import { cars } from '../../data/cars'
+import { getCars } from '../../api/cars'
 
 const defaultFilters = {
   fuels: [],
@@ -35,6 +35,25 @@ const sortComparators = {
 function CatalogPage() {
   const [filters, setFilters] = useState(defaultFilters)
   const [sortBy, setSortBy] = useState('newest')
+  const [cars, setCars] = useState([])
+  const [status, setStatus] = useState('loading') // 'loading' | 'ready' | 'error'
+
+  // Завантажуємо авто з бекенду один раз при відкритті сторінки
+  useEffect(() => {
+    let ignore = false
+
+    getCars()
+      .then((data) => {
+        if (ignore) return
+        setCars(data)
+        setStatus('ready')
+      })
+      .catch(() => {
+        if (!ignore) setStatus('error')
+      })
+
+    return () => { ignore = true }
+  }, [])
 
   const filteredCars = useMemo(() => {
     const search = filters.search.trim().toLowerCase()
@@ -51,7 +70,7 @@ function CatalogPage() {
 
       return matchesFuel && matchesBodyType && matchesBrand && matchesPrice && matchesYear && matchesSearch
     })
-  }, [filters])
+  }, [cars, filters])
 
   const sortedCars = useMemo(() => {
     const compare = sortComparators[sortBy] ?? sortComparators.newest
@@ -72,6 +91,7 @@ function CatalogPage() {
     <>
     <HeroSection />
       <SearchBar
+        cars={cars}
         search={filters.search}
         brand={filters.brand}
         onSearchChange={(value) => updateFilter('search', value)}
@@ -82,7 +102,11 @@ function CatalogPage() {
         <div className="CatalogContent">
           <Sort count={sortedCars.length} value={sortBy} onChange={setSortBy} options={sortOptions} />
           <section className="CarList">
-            {sortedCars.length > 0 ? (
+            {status === 'loading' ? (
+              <p className="NoResults">Завантаження авто…</p>
+            ) : status === 'error' ? (
+              <p className="NoResults">Не вдалося завантажити авто. Перевір, чи запущено сервер (npm run server).</p>
+            ) : sortedCars.length > 0 ? (
               sortedCars.map((car) => <CarCard key={car.id} car={car} />)
             ) : (
               <p className="NoResults">За заданими параметрами авто не знайдено.</p>
